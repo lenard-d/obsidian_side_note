@@ -4,7 +4,7 @@ final class VaultSearchUITests: XCTestCase {
     @MainActor
     func testFolderSectionsKeyboardSelectionAndUnicodeFilename() throws {
         continueAfterFailure = false
-        let bundleID = "live.lukesmith.ObsidianSideNote"
+        let bundleID = try UITestApplication.bundleIdentifier()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: bundleID))
         let savedDefaults = defaults.persistentDomain(forName: bundleID)
         let temporary = FileManager.default.temporaryDirectory.appendingPathComponent("SearchUITest-\(UUID().uuidString)")
@@ -18,9 +18,7 @@ final class VaultSearchUITests: XCTestCase {
         let projects = vault.appendingPathComponent("Projects")
         try FileManager.default.createDirectory(at: projects, withIntermediateDirectories: true)
         try "# Projects\n\nFolder note content.".write(to: projects.appendingPathComponent("Projects.md"), atomically: true, encoding: .utf8)
-        let app = ProcessInfo.processInfo.environment["OSN_UI_APP_PATH"].map {
-            XCUIApplication(url: URL(fileURLWithPath: $0))
-        } ?? XCUIApplication()
+        let app = UITestApplication.make()
 
         defer {
             app.terminate()

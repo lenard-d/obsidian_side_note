@@ -2,7 +2,12 @@ import AppKit
 import Foundation
 
 enum AppConfigStore {
+    // Debug builds keep their own config so they never rewrite the installed app's settings.
+    #if DEBUG
+    private static let directoryName = "ObsidianSideNote Debug"
+    #else
     private static let directoryName = "ObsidianSideNote"
+    #endif
     private static let fileName = "config.json"
     static var configURLOverride: URL?
 

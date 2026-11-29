@@ -16,7 +16,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
 
     @MainActor
     func testWindowShortcutsTogglePreservedContentAndShiftCreatesWindows() throws {
-        let bundleID = "live.lukesmith.ObsidianSideNote"
+        let bundleID = try UITestApplication.bundleIdentifier()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: bundleID))
         let originalDefaults = defaults.persistentDomain(forName: bundleID)
         let vault = FileManager.default.temporaryDirectory
@@ -76,7 +76,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
 
     @MainActor
     func testNoteActionsOpenHiddenPropertiesAndAlignControls() throws {
-        let bundleIdentifier = "live.lukesmith.ObsidianSideNote"
+        let bundleIdentifier = try UITestApplication.bundleIdentifier()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: bundleIdentifier))
         let originalDefaults = defaults.persistentDomain(forName: bundleIdentifier)
         let vaultURL = FileManager.default.temporaryDirectory
@@ -135,7 +135,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
         let temporary = FileManager.default.temporaryDirectory
             .appendingPathComponent("WindowDragTest-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
-        let bundleID = "live.lukesmith.ObsidianSideNote"
+        let bundleID = try UITestApplication.bundleIdentifier()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: bundleID))
         let savedDefaults = defaults.persistentDomain(forName: bundleID)
         app.launchEnvironment["OSN_TEST_CONFIG_URL"] = temporary.appendingPathComponent("config.json").path
@@ -161,7 +161,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
             let finder = XCUIApplication(bundleIdentifier: "com.apple.finder")
             finder.activate()
             XCTAssertTrue(finder.wait(for: .runningForeground, timeout: 3))
-            XCTAssertNotEqual(NSWorkspace.shared.frontmostApplication?.bundleIdentifier, "live.lukesmith.ObsidianSideNote")
+            XCTAssertNotEqual(NSWorkspace.shared.frontmostApplication?.bundleIdentifier, bundleID)
             let start = CGPoint(x: before.minX + before.width * headerPoint.dx,
                                 y: before.minY + headerPoint.dy)
             let end = CGPoint(x: start.x - 80, y: start.y + 50)
@@ -192,7 +192,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
 
     @MainActor
     func testEditVaultShortcutLoadsContentAndAcceptsTyping() throws {
-        let bundleIdentifier = "live.lukesmith.ObsidianSideNote"
+        let bundleIdentifier = try UITestApplication.bundleIdentifier()
         let defaults = try XCTUnwrap(UserDefaults(suiteName: bundleIdentifier))
         let originalDefaults = defaults.persistentDomain(forName: bundleIdentifier)
         let temporaryDirectory = FileManager.default.temporaryDirectory
@@ -298,14 +298,7 @@ final class ObsidianSideNoteUITests: XCTestCase {
     }
 
     private func testApplication() -> XCUIApplication {
-        let app: XCUIApplication
-        if let path = ProcessInfo.processInfo.environment["OSN_UI_APP_PATH"] {
-            app = XCUIApplication(url: URL(fileURLWithPath: path))
-        } else {
-            app = XCUIApplication()
-        }
-        app.launchArguments.append("--uitesting")
-        return app
+        UITestApplication.make()
     }
 
     private func waitUntilRunning(_ app: XCUIApplication, timeout: TimeInterval = 5) -> Bool {

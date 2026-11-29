@@ -297,7 +297,8 @@ extension ObsidianSideNoteTests {
 
 @MainActor
 private final class WindowShortcutFixture {
-    private let domain = "live.lukesmith.ObsidianSideNote"
+    // The test host app owns `UserDefaults.standard`.
+    private let domain = Bundle.main.bundleIdentifier!
     private let savedDefaults: [String: Any]?
     private let savedConfigURL: URL?
     private let vaultURL: URL
