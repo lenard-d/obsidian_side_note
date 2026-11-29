@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Developer
+
+- Debug builds and tests use their own bundle ID and config folder. They no longer overwrite the installed app's settings, which could leave a stale global shortcut that blocked the shortcut recorder.
+
 ## 2.7 - 2026-10-13
 
 ### Changed

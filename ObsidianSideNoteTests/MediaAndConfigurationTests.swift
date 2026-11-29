@@ -8,6 +8,12 @@ import WebKit
 @testable import ObsidianSideNote
 
 extension ObsidianSideNoteTests {
+    // Tests write `UserDefaults.standard`. A running installed app would keep stale
+    // global hot keys if tests changed its settings domain.
+    @Test func debugBuildsDoNotShareTheInstalledAppSettings() {
+        #expect(Bundle.main.bundleIdentifier == "live.lukesmith.ObsidianSideNote.debug")
+    }
+
     @Test func linkPreviewDelayDefaultsToHalfASecondAndPersistsUserChanges() throws {
         let temporaryDirectory = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true)

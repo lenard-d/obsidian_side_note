@@ -153,6 +153,8 @@ npm --prefix EditorWeb run build
 npm --prefix EditorWeb run verify
 ```
 
+Debug builds and tests use the bundle ID `live.lukesmith.ObsidianSideNote.debug` and the config folder `ObsidianSideNote Debug`. They never change the settings of the installed app. A running app does not see setting changes from other processes, so shared settings can leave stale global shortcuts.
+
 Run unit, integration, and UI tests with coverage:
 
 ```bash
